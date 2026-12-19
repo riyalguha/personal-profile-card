@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e5">
+  <meta name="description" content="Riyal Guha builds web experiences, API integrations, and AI prototypes.">
+  <title>Riyal Guha &mdash; Software, AI &amp; Cloud Engineer</title>
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) { /* Continue with device preference when storage is blocked. */ }
+      const prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#11151e' : '#f7f0e5';
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f0e5;
+      --card: #fffefa;
+      --ink: #17233c;
+      --muted: #4c5870;
+      --line: #ded3c2;
+      --accent: #214fc7;
+      --accent-soft: #e7edff;
+      --pop: #c94d32;
+      --shadow: 0 30px 78px rgba(58, 46, 34, .17);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11151e;
+      --card: #1b2230;
+      --ink: #f3efe8;
+      --muted: #b0b5c3;
+      --line: #343c4d;
+      --accent: #9db8ff;
+      --accent-soft: #293650;
+      --pop: #ff9a80;
+      --shadow: 0 30px 90px rgba(0, 0, 0, .4);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 38px 20px;
+      background: radial-gradient(ellipse at 12% 8%, rgba(36,79,196,.10), transparent 38%), radial-gradient(ellipse at 92% 88%, rgba(201,79,53,.08), transparent 34%), var(--page);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    button, a { font: inherit; }
+    .page { width: min(100%, 570px); }
+    .toolbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 9px 14px; background: var(--card); color: var(--ink);
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.04);
+    }
+    .theme-toggle:hover, .contact-toggle:hover { border-color: var(--accent); }
+    .card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 28px;
+      background: var(--card); box-shadow: var(--shadow);
+      animation: card-enter .7s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .cover { height: 148px; position: relative; overflow: hidden; background: linear-gradient(122deg, #233b83 0%, #315dc7 58%, #d87460 125%); }
+    :root[data-theme="light"] .cover { background: linear-gradient(118deg, #2145a0 0%, #3e6ee0 56%, #f08a68 122%); }
+    .cover::before, .cover::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
+    .cover::before { width: 250px; height: 250px; right: -40px; top: -160px; box-shadow: 0 0 0 24px rgba(255,255,255,.06), 0 0 0 50px rgba(255,255,255,.04); animation: orbit-drift 18s ease-in-out infinite alternate; }
+    .cover::after { width: 100px; height: 100px; right: 92px; bottom: -72px; background: rgba(255,255,255,.08); animation: orb-float 7s ease-in-out infinite; }
+    .content { padding: 0 34px 32px; }
+    .avatar {
+      position: relative; z-index: 1; display: grid; place-items: center; width: 92px; height: 92px;
+      margin-top: -46px; border: 5px solid var(--card); border-radius: 28px;
+      background: linear-gradient(145deg, var(--accent-soft), var(--card)); color: var(--accent); font-size: 30px; font-weight: 750;
+      letter-spacing: -.05em;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 8px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--pop); transform: rotate(45deg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pop) 16%, transparent); animation: status-glow 2.8s ease-in-out infinite; }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.5rem); letter-spacing: -.055em; line-height: 1.08; }
+    .role { margin: 10px 0 6px; color: var(--muted); font-size: 1.04rem; }
+    .intro { margin: 0; max-width: 35ch; color: var(--muted); font-size: .92rem; }
+    .divider { height: 1px; margin: 24px 0 20px; background: var(--line); }
+    h2 { margin: 0 0 13px; font-size: .74rem; color: var(--muted); letter-spacing: .13em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .skills li { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); font-size: .88rem; font-weight: 650; animation: chip-enter .5s cubic-bezier(.2,.75,.25,1) both; transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+    .skills li:hover { transform: translateY(-4px) rotate(-2deg); border-color: var(--accent); background: var(--accent-soft); }
+    .skills li:nth-child(2) { animation-delay: .08s; }
+    .skills li:nth-child(3) { animation-delay: .12s; }
+    .links { display: flex; gap: 10px; margin-top: 21px; }
+    .links a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; font-size: .85rem; font-weight: 650; transition: transform .18s ease, border-color .18s ease; }
+    .links a:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--accent-soft); }
+    .link-icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: .72rem; }
+    .projects { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .project { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--card) 86%, var(--accent-soft)); transition: transform .2s ease, border-color .2s ease; }
+    .project:hover { transform: translateX(4px); border-color: var(--accent); }
+    .project summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; cursor: pointer; list-style: none; }
+    .project summary::-webkit-details-marker { display: none; }
+    .project summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 13px; }
+    .project-title { display: block; margin: 0; font-size: .92rem; font-weight: 720; }
+    .project-stack { display: block; margin: 4px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .project-chevron { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-weight: 700; transition: transform .2s ease, background-color .2s ease; }
+    .project[open] .project-chevron { transform: rotate(45deg); background: var(--accent-soft); }
+    .case-study { padding: 0 15px 14px; border-top: 1px solid var(--line); animation: case-study-enter .24s ease both; }
+    .case-study p { margin: 11px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .case-study strong { color: var(--ink); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .contact-toggle {
+      width: 100%; margin-top: 24px; padding: 12px 16px; border: 1px solid var(--line);
+      border-radius: 12px; background: transparent; color: var(--ink); font-weight: 650; cursor: pointer; transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .contact-toggle:hover, .theme-toggle:hover { transform: translateY(-2px); background: var(--accent-soft); }
+    .contact { display: flex; align-items: center; justify-content: center; gap: 11px; margin-top: 12px; padding: 15px 14px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, var(--accent-soft), var(--card)); text-align: left; }
+    .contact:not([hidden]) { animation: contact-unfold .56s cubic-bezier(.2,.85,.25,1.12) both; transform-origin: top center; }
+    .contact a { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; animation: email-arrive .38s .16s cubic-bezier(.2,.8,.25,1) both; }
+    .contact-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--pop); color: #fff; font-size: 1rem; box-shadow: 0 5px 14px color-mix(in srgb, var(--pop) 30%, transparent); animation: envelope-pop .45s .08s cubic-bezier(.2,1.5,.4,1) both; }
+    .copy-email { flex: 0 0 auto; margin-left: auto; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); font-size: .78rem; font-weight: 700; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
+    .copy-email:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-soft); }
+    @media (max-width: 420px) {
+      .contact { display: grid; grid-template-columns: 34px minmax(0, 1fr); justify-content: initial; gap: 8px 10px; }
+      .contact-icon { grid-column: 1; grid-row: 1; }
+      .contact a { grid-column: 1 / -1; grid-row: 2; white-space: nowrap; font-size: .82rem; letter-spacing: -.025em; }
+      .copy-email { grid-column: 2; grid-row: 1; justify-self: end; }
+    }
+    [hidden] { display: none !important; }
+    @keyframes card-enter { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes orbit-drift { from { transform: translate3d(0, 0, 0) rotate(-8deg); } to { transform: translate3d(-18px, 12px, 0) rotate(7deg); } }
+    @keyframes orb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes status-glow { 0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pop) 16%, transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--pop) 7%, transparent); } }
+    @keyframes chip-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes contact-unfold { 0% { opacity: 0; transform: translateY(-14px) scale(.94); clip-path: inset(0 0 100% round 14px); } 72% { opacity: 1; transform: translateY(2px) scale(1.01); clip-path: inset(0 0 -2% round 14px); } 100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 -2% round 14px); } }
+    @keyframes email-arrive { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes envelope-pop { from { opacity: 0; transform: rotate(-18deg) scale(.4); } to { opacity: 1; transform: rotate(0) scale(1); } }
+    @keyframes case-study-enter { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 380px) { body { padding: 20px 14px; } .content { padding: 0 22px 24px; } .cover { height: 118px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="toolbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span aria-hidden="true" id="theme-icon">&#9790;</span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+    <article class="card" aria-labelledby="profile-name">
+      <div class="cover" aria-hidden="true"></div>
+      <div class="content">
+        <div class="avatar" aria-hidden="true">RG</div>
+        <p class="eyebrow">Product engineering across UI, APIs &amp; AI</p>
+        <h1 id="profile-name">Riyal Guha</h1>
+        <p class="role">Cloud DevOps Engineer <span aria-hidden="true">&middot;</span> TCS</p>
+        <p class="intro">I connect cloud platform engineering with full-stack AI products—from React interfaces and FastAPI services to production Azure deployments.</p>
+        <div class="divider"></div>
+        <h2>Technical skills</h2>
+        <ul class="skills" aria-label="Technical skills">
+          <li>React</li><li>FastAPI</li><li>Azure AI Foundry</li>
+        </ul>
+        <div class="divider"></div>
+        <h2>Featured builds &amp; prototypes</h2>
+        <ul class="projects">
+          <li><details class="project">
+            <summary><span><span class="project-title">Enterprise AI Agent Platform</span><span class="project-stack">React · Vite · FastAPI · Cosmos DB · Azure AI Foundry</span></span><span class="project-chevron" aria-hidden="true">+</span></summary>
+            <div class="case-study">
+              <p><strong>Problem:</strong> Teams needed a shared way to onboard, evaluate, and compare AI agents.</p>
+              <p><strong>Built:</strong> A React/Vite interface and FastAPI control plane with Azure AI Foundry checks, Cosmos DB, and Terraform delivery.</p>
+              <p><strong>Outcome:</strong> Delivered an internal platform with governed onboarding, live evaluations, and side-by-side comparisons.</p>
+            </div>
+          </details></li>
+          <li><details class="project">
+            <summary><span><span class="project-title">Natural Language Database Agent</span><span class="project-stack">Next.js · Tailwind CSS · FastAPI · Cosmos DB</span></span><span class="project-chevron" aria-hidden="true">+</span></summary>
+            <div class="case-study">
+              <p><strong>Problem:</strong> Let business users ask data questions in plain English and get answers from live database queries.</p>
+              <p><strong>Built:</strong> An Azure AI Foundry agent with a Next.js/Tailwind interface, Python/FastAPI backend, and Cosmos DB vector storage.</p>
+              <p><strong>Outcome:</strong> Took the project from proof of concept through production implementation.</p>
+            </div>
+          </details></li>
+          <li><details class="project">
+            <summary><span><span class="project-title">LLM Browser Automation Agent</span><span class="project-stack">Python · FastAPI · Azure AI Foundry</span></span><span class="project-chevron" aria-hidden="true">+</span></summary>
+            <div class="case-study">
+              <p><strong>Problem:</strong> Ambiguous requests need a sensible plan before a browser can take action.</p>
+              <p><strong>Built:</strong> A Python agent that plans browser actions, exposed through FastAPI and connected to Azure AI Foundry and Azure Service Bus.</p>
+              <p><strong>Outcome:</strong> Added a custom benchmark to measure task-completion accuracy.</p>
+            </div>
+          </details></li>
+        </ul>
+        <nav class="links" aria-label="Professional links">
+          <a href="https://www.linkedin.com/in/riyal-guha-1840391b2/" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true">in</span>LinkedIn</a>
+          <a href="https://github.com/riyalguha" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true">&lt;/&gt;</span>GitHub</a>
+        </nav>
+        <button class="contact-toggle" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-details">Show contact details</button>
+        <div class="contact" id="contact-details" hidden>
+          <span class="contact-icon" aria-hidden="true">&#9993;</span>
+          <a href="mailto:riyalguha2002@gmail.com">riyalguha2002@gmail.com</a>
+          <button class="copy-email" id="copy-email" type="button">Copy</button>
+        </div>
+        <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+      </div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const contactButton = document.getElementById('contact-toggle');
+      const contactDetails = document.getElementById('contact-details');
+      const copyButton = document.getElementById('copy-email');
+      const copyStatus = document.getElementById('copy-status');
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+        themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+        themeIcon.textContent = dark ? '\u2600' : '\u263E';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        meta.content = dark ? '#11151e' : '#f7f0e5';
+      }
+      setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+      themeButton.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        try { localStorage.setItem('profile-theme', next); } catch (_) { /* Toggle still works without storage. */ }
+      });
+      contactButton.addEventListener('click', () => {
+        const isOpen = contactButton.getAttribute('aria-expanded') === 'true';
+        contactButton.setAttribute('aria-expanded', String(!isOpen));
+        contactButton.textContent = isOpen ? 'Show contact details' : 'Hide contact details';
+        contactDetails.hidden = isOpen;
+      });
+      copyButton.addEventListener('click', async () => {
+        const email = 'riyalguha2002@gmail.com';
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const field = document.createElement('textarea');
+            field.value = email;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.opacity = '0';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (!copied) throw new Error('Clipboard copy was unavailable');
+          }
+          copyButton.textContent = 'Copied!';
+          copyStatus.textContent = 'Email copied to clipboard.';
+          window.setTimeout(() => { copyButton.textContent = 'Copy'; }, 1800);
+        } catch (_) {
+          copyButton.textContent = 'Copy failed';
+          copyStatus.textContent = 'Copy unavailable. You can select the email address to copy it.';
+          window.setTimeout(() => { copyButton.textContent = 'Copy'; }, 2200);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
